@@ -1,0 +1,65 @@
+# ==========================================
+# 1. 基本の改行コード設定（LFに統一）
+# ==========================================
+# テキストファイルを自動判定し、リポジトリ内ではLFに統一
+* text=auto eol=lf
+
+# Windows専用スクリプトなどCRLFが必要なものだけ例外指定
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# ==========================================
+# 2. Go 関連
+# ==========================================
+*.go text eol=lf diff=golang
+**/go.mod text eol=lf
+**/go.sum text eol=lf linguist-generated=true
+
+# ==========================================
+# 3. TypeScript / JavaScript 関連
+# ==========================================
+*.ts  text eol=lf
+*.tsx text eol=lf
+*.js  text eol=lf
+*.jsx text eol=lf
+*.mjs text eol=lf
+*.cjs text eol=lf
+*.json text eol=lf
+*.css  text eol=lf
+*.html text eol=lf
+
+# ロックファイル・ビルド生成物をGitHubのPR差分や言語統計から除外
+package-lock.json text eol=lf linguist-generated=true
+yarn.lock         text eol=lf linguist-generated=true
+pnpm-lock.yaml    text eol=lf linguist-generated=true
+dist/**           linguist-generated=true export-ignore
+build/**          linguist-generated=true export-ignore
+*.min.js          linguist-generated=true export-ignore
+*.min.css         linguist-generated=true export-ignore
+*.d.ts            linguist-generated=true export-ignore
+
+# ==========================================
+# 4. ドキュメント・設定ファイル
+# ==========================================
+*.md            text eol=lf diff=markdown
+*.gitattributes text eol=lf
+.gitignore      text eol=lf
+
+# ==========================================
+# 5. バイナリ・アーカイブ除外
+# ==========================================
+*.png  binary export-ignore
+*.jpg  binary export-ignore
+*.jpeg binary export-ignore
+*.gif  binary export-ignore
+*.webp binary export-ignore
+*.ico  binary export-ignore
+*.pdf  binary export-ignore
+
+# git archive（ZIPダウンロード等）に含めないファイル
+.github/        export-ignore
+.gitattributes  export-ignore
+.gitignore      export-ignore
+
+
