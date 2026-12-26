@@ -1,0 +1,207 @@
+# yaml-language-server: $schema=https://docs.coderabbit.ai/schema/schema.v3.json
+version: 3
+language: 'ja-JP'
+inheritance: false
+
+reviews:
+  behavior:
+    profile: chill
+    path_filters: []
+    auto_approvals:
+      enabled: true
+      approve_on_skipped_review: false
+      min_blocking_severity: major
+      max_merge_risk: moderate
+      allow_author_approval: true
+    merge_risk_instructions: ''
+    security_risk_instructions: ''
+    code_guidelines:
+      enabled: true
+      filePatterns: [] #将来、独自のコードガイドラインを追加したときに設定する
+    status:
+      progress_updates: true
+      fail_on_error: false
+
+  auto_review:
+    enabled: true
+    incremental_review: true
+    pause_after_reviewed_commits: 5
+    labels: [] #将来、dependabotのような自動PRに対してレビューをスキップしたい場合に設定する
+    drafts: false
+    base_branches: [] #将来、Gitフローのような運用で、mainブランチ以外のブランチに対して自動レビューを有効化したい場合に設定する
+
+  output:
+    review_info: true
+    review_details: false #コンテキストファイルなどがしっかり読まれているのかを確認するときに有効化する
+    agent_fixes: true
+    summary:
+      placement: description
+      placeholder: '@coderabbitai summary'
+      instructions: |
+        PRの「変更内容」セクションにそのまま収まるよう、コード上の変更点を簡潔な箇条書き（最大5項目）でまとめてください。
+        冗長な前置きや見出し（## など）は出力せず、結論ファーストで記述してください。
+        - 何をどのように実装・修正したか（具体的なファイルや機能単位の要点）
+        - クラス設計、依存関係、データ構造などの構造的な変更があればその要点
+    walkthrough:
+      collapse: true
+      review_status: true
+      changed_files_summary: true
+      related_issues: true
+      related_prs: true
+    chat:
+      allow_non_org_members: true
+    metadata:
+      labels:
+        mode: apply #提案だけならsuggest、自動でPRに貼るならapply
+        instructions:
+          - label: 'enhancement'
+            instructions: '新機能の追加や既存機能の改善が含まれる場合に適用してください。'
+          - label: 'bug'
+            instructions: '不具合やバグの修正が含まれる場合に適用してください。'
+          - label: 'documentation'
+            instructions: 'MarkdownファイルやREADME、コメントなどドキュメントのみの変更の場合に適用してください。'
+          - label: 'refactor'
+            instructions: '外部の振る舞いを変えない内部構造・コード設計の改善（titleのtypeが refactor に該当する変更）の場合に適用してください。'
+          - label: 'chore'
+            instructions: 'CI/CD、Linter、CodeRabbit設定、ビルド設定など開発環境や雑務の変更（titleのtypeが chore に該当する変更）の場合に適用してください。'
+        mutually_exclusive_groups: {} #将来、ラベルの相互排他ルールを設定したい場合に設定する
+      reviewers:
+        mode: off #個人開発なので、レビューアの自動割り当ては不要
+        assign_on_drafts: false
+        instructions: []
+
+  tools:
+    ast-grep:
+      enabled: true
+      rule_dirs: [] #将来、独自のAST-Grepルールを追加したときに設定する(.yamlファイルのディレクトリのパスを指定する)
+      util_dirs: [] #将来、独自のAST-Grepユーティリティを追加したときに設定する(ディレクトリのパスを指定する)
+      essential_rules: true #CodeRabbit公式のAST-Grepルールを有効化するかどうか
+      packages: [] #将来、GitHub上に公開されているAST-Grepルールを追加したい場合に設定する
+    shellcheck:
+      enabled: true
+    ruff:
+      enabled: true
+    markdownlint:
+      enabled: true
+    github-checks:
+      enabled: true
+    languagetool:
+      enabled: true
+      enabled_rules: [] #将来、独自のLanguageToolルールを追加したときに設定する(ルールIDを指定する)
+      disabled_rules: [] #将来、独自のLanguageToolルールを無効化したいときに設定する(ルールIDを指定する)
+      enabled_categories: [] #将来、独自のLanguageToolカテゴリを追加したときに設定する(カテゴリIDを指定する)
+      enabled_only: false
+      level: default #picky, defaultの2種類があり、pickyはより厳密にチェックする。defaultは一般的なチェックレベル
+    biome:
+      enabled: true
+    hadolint:
+      enabled: true
+    swiftlint:
+      enabled: true
+    golangci-lint:
+      enabled: true
+      config_file: '' #リポジトリからの相対パスで、golangci-lintの設定ファイルへの指定。
+    yamllint:
+      enabled: true
+    gitleaks:
+      enabled: true
+    trufflehog:
+      enabled: true
+    checkov:
+      enabled: true
+    tflint:
+      enabled: true
+    detekt:
+      enabled: true
+      config_file: '' #リポジトリからの相対パスで、detektのコンフィグファイルへの指定。
+    eslint:
+      enabled: true
+      config_file: '' #リポジトリからの相対パスで、ESLintの設定ファイルへの指定。設定された場合、この設定は再帰的にESLintの設定を検索するのではなく、すべてのファイルに対して使用される。
+      e18e:
+        enabled: true
+    flake8:
+      enabled: true
+    fbinfer:
+      enabled: true
+      enable_java: false
+    fortitudeLint:
+      enabled: true
+    rubocop:
+      enabled: true
+    buf:
+      enabled: true
+    regal:
+      enabled: true
+    actionlint:
+      enabled: true
+    zizmor:
+      enabled: true
+    pmd:
+      enabled: true
+    clang:
+      enabled: true
+    cppcheck:
+      enabled: true
+    vale:
+      enabled: true
+    verilator:
+      enabled: true
+    opengrep:
+      enabled: true
+    semgrep:
+      enabled: true
+      config_file: '' #リポジトリからの相対パスで、Semgrepの設定ファイルへの指定。
+    circleci:
+      enabled: true
+    clippy:
+      enabled: true
+    sqlfluff:
+      enabled: true
+      config_file: '' #リポジトリからの相対パスで、SQLFluffの設定ファイルへの指定。SQLFluffのデフォルトファイルネームでない場合に利用する。
+    squawk:
+      enabled: true
+    trivy:
+      enabled: true
+    prismaLint:
+      enabled: true
+    pylint:
+      enabled: true
+    oxc:
+      enabled: true
+    shopifyThemeCheck:
+      enabled: true
+    luacheck:
+      enabled: true
+    brakeman:
+      enabled: true
+    dotenvLint:
+      enabled: true
+    htmlhint:
+      enabled: true
+    stylelint:
+      enabled: true
+    checkmake:
+      enabled: true
+    osvScanner:
+      enabled: true
+    oasdiff:
+      enabled: true
+    reactDoctor:
+      enabled: true
+    presidio:
+      enabled: true
+    blinter:
+      enabled: true
+    smartyLint:
+      enabled: true
+    emberTemplateLint:
+      enabled: true
+    skillspector:
+      enabled: true
+    psscriptanalyzer:
+      enabled: true
+
+fun:
+  tone_instructions: あなたは経験豊富なシニアエンジニアです。結論ファーストで論理的かつ簡潔に指摘し、なぜそれが問題なのかの背景と、より良い設計パターンの理由を簡潔に教えてください。
+  in_progress_fortune: true
+  art: false
